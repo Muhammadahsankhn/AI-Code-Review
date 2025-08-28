@@ -1,0 +1,156 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* prevent page scroll */
+  display: flex;
+  flex-direction: column;
+  font-family: "Fira Code", "Fira Mono", monospace;
+}
+
+/* Header */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.8rem;
+  background-color: #161616;
+  color: #fff;
+  border-bottom: 1px solid #2a2a2a;
+  flex-shrink: 0;
+  height: 70px; /* fixed header height */
+}
+
+header p {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+header .img img {
+  height: 2.8rem;
+  width: 2.8rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Main Layout */
+main {
+  flex: 1; /* fills remaining space under header */
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  overflow: hidden; /* prevent page scroll */
+  position: relative;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* content scrolls inside */
+}
+
+/* Left Panel */
+main .left {
+  background-color: #161616;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  
+}
+
+
+/* Code editor wrapper */
+.left .code {
+  flex: 1; 
+  background-color: #161616;
+  border-radius: 0.7rem;
+  overflow: auto; /* ✅ enable scroll here */
+  padding: 10px;
+  
+}
+
+
+/* Ensure Prism/Editor can scroll */
+.code pre,
+.code pre code {
+  min-height: 100%;
+  width: 100%;
+  background-color: #161616;
+  display: block;
+}
+
+
+.editor {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: #8d8d8d; /* Adjust color as needed */
+  pointer-events: none; /* Ensure the placeholder doesn't interfere with editor interaction */
+  
+}
+
+/* Review button */
+main .left .review {
+  background-color: beige;
+  color: #000;
+  padding: 0.5rem 2rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  margin: 1rem;
+  align-self: flex-end;
+  transition: background 0.2s ease;
+}
+
+main .left .review:hover {
+  background-color: #b9ff66;
+}
+
+/* Right Panel */
+main .right {
+  background-color: #343434;
+  padding: 2rem;
+  overflow: auto; /* scroll inside */
+  line-height: 1.6;
+  color: #f1f1f1;
+  border-radius: 0.7rem;
+}
+
+/* Loader */
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #b96600ff;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 10px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+@import "tailwindcss";
